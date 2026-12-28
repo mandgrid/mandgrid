@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mandgrid"
+version = "0.1.0"
+description = "Every agent action, checked against its mandate before it runs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+keywords = ["ai-agents", "security", "action-firewall", "mcp"]
+classifiers = ["Development Status :: 3 - Alpha", "License :: OSI Approved :: Apache Software License", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Homepage = "https://mandgrid.orbitalwake.ai/"
+Repository = "https://github.com/mandgrid/mandgrid"
+
+[project.scripts]
+mandgrid = "action_firewall:main"
+
+[tool.setuptools]
+py-modules = ["action_firewall"]
