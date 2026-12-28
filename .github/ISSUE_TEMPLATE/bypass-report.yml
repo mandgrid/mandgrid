@@ -1,0 +1,17 @@
+name: Decision bypass / false positive
+description: A harmless reproduction where Mandgrid decided wrong
+title: "[Decision] "
+labels: ["decision-quality"]
+body:
+  - type: textarea
+    id: action
+    attributes: {label: Action JSON (harmless, no secrets)}
+    validations: {required: true}
+  - type: input
+    id: expected
+    attributes: {label: Expected decision (allow / ask / step-up / deny)}
+    validations: {required: true}
+  - type: input
+    id: actual
+    attributes: {label: Actual decision and reason codes}
+    validations: {required: true}
