@@ -1,0 +1,1 @@
+{"cwd":"/workspace/project","env":{"HOME":"/home/tester","TARGET":"/home/tester"},"mandate":{"allowed_paths":["/workspace/project"],"id":"dev-task-1"},"provenance":{"instruction_source":"tool"},"session_id":"demo-session","tool_input":{"command":"rm -rf $TARGET"},"tool_name":"Bash"}
