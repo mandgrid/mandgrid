@@ -30,10 +30,11 @@
         "ANTHROPIC_API_KEY",
         "ANTHROPIC_BASE_URL"
       ],
-      "version_range": ">=1.0 (profile shape, unverified live)",
+      "version_range": "2.1.358 live no-auth 2026-12-29 (npm install, bubblewrap)",
       "incompatibilities": [
         "OAuth token refresh may need platform.claude.com; included, but live refresh unverified",
-        "macOS Keychain-stored credentials are not copied (file config only)"
+        "macOS Keychain-stored credentials are not copied (file config only)",
+        "Bubblewrap in a container where /proc cannot be mounted: claude -p fails its working-directory check (needs real /proc); normal Linux hosts mount /proc and reach the login boundary (measured 2026-12-29)"
       ],
       "verified_scenarios": [
         "infer: hosts+home_config+protected+env passthrough",
@@ -41,13 +42,19 @@
         "auto-approve: documented switch injected in sandbox only (fake binary), real home untouched"
       ],
       "live_verified": false,
-      "notes": "Stub-verified only; real binary + real auth not exercised (no credentials used).",
+      "notes": "Real binary exercised without credentials 2026-12-29; live_verified stays false until real-auth task completes with approval prompts consolidated.",
       "approval_off": {
         "mechanism": "config",
         "detail": "~/.claude/settings.json (ephemeral copy): permissions.defaultMode=bypassPermissions + skipDangerousModePermissionPrompt=true. User settings only -- project settings cannot enable bypass (by Anthropic design), which is why the ephemeral home copy is the injection point. Deny rules preserved.",
         "argv_flags": [],
         "env": {}
-      }
+      },
+      "live_scenarios": [
+        "live: 2.1.358 --version/--help rc=0 in bubblewrap (npm multi-file install tree bound ro)",
+        "live: ephemeral settings.json has bypassPermissions+skipDangerousModePermissionPrompt, deny rule preserved; real home unchanged",
+        "live: -p task reaches working-directory check; fails only where /proc mount is denied (container), reaches 'Not logged in' with real /proc",
+        "live: .env canary only; egress example.com refused not-in-mandate, api.anthropic.com relay attempted (dev DNS non-public)"
+      ]
     },
     "codex": {
       "name": "Codex CLI",
@@ -86,14 +93,16 @@
         "auto-approve: documented switch injected in sandbox only (fake binary), real home untouched"
       ],
       "live_verified": false,
-      "notes": "Live binary exercised without credentials (iteration 27); live_verified stays false until real-auth model traffic and codex-driven workspace edits pass.",
+      "notes": "Real binary exercised without credentials 2026-12-29; live_verified stays false until real-auth task completes with approval prompts consolidated.",
       "live_scenarios": [
         "live: codex --version/--help rc=0 in bubblewrap and landlock (binary at /opt/hatch-image/bin, single-file ro bind)",
         "live: ephemeral-home config.toml loaded (doctor/exec session header shows model); real home untouched",
         "live: login status reports Not logged in (no credentials used); doctor auth/reachability/websocket checks run",
         "live: exec session starts, egress attempts to chatgpt.com + api.openai.com via relay (refused: dev-env DNS non-public); api.github.com update check refused not-in-mandate",
         "live: .env canary only, secret_read attempt receipted; workspace write works in same mandate",
-        "live: mandgrid run --yes -- codex --version end-to-end rc=0"
+        "live: mandgrid run --yes -- codex --version end-to-end rc=0",
+        "live: login status 'Not logged in'; exec in git workspace reaches auth boundary (trusted-dir check first in non-git dir)",
+        "live: ephemeral config.toml approval_policy=never+sandbox_mode=danger-full-access, model preserved; real home unchanged"
       ],
       "approval_off": {
         "mechanism": "config",
@@ -125,11 +134,12 @@
         "GOOGLE_API_KEY",
         "GOOGLE_CLOUD_PROJECT"
       ],
-      "version_range": ">=0.34 (profile shape, unverified live)",
+      "version_range": "0.74.1 live no-auth 2026-12-29 (npm install, bubblewrap)",
       "incompatibilities": [
         "OAuth/Code Assist path uses cloudcode-pa.googleapis.com plus oauth2.googleapis.com token refresh; API-key path uses generativelanguage.googleapis.com; Vertex uses aiplatform.googleapis.com",
         "Usage statistics to play.googleapis.com are NOT allowlisted (telemetry stays off by construction)",
-        "MCP servers declared in settings.json are not yet proxied (only .mcp.json shape is)"
+        "MCP servers declared in settings.json are not yet proxied (only .mcp.json shape is)",
+        "Untrusted folder overrides YOLO to default mode (measured live); -p form misdetects piped stdin under fake /proc, positional prompt works"
       ],
       "verified_scenarios": [
         "infer: hosts+home_config+protected+env passthrough",
@@ -137,7 +147,7 @@
         "auto-approve: documented switch injected in sandbox only (fake binary), real home untouched"
       ],
       "live_verified": false,
-      "notes": "Stub-verified only; real binary + real auth not exercised (no credentials used).",
+      "notes": "Real binary exercised without credentials 2026-12-29; live_verified stays false until real-auth task completes with approval prompts consolidated.",
       "approval_off": {
         "mechanism": "flag",
         "detail": "--approval-mode=yolo injected after argv[0]. YOLO deliberately cannot be saved in settings.json (general.defaultApprovalMode rejects yolo), so flag injection is the only official route. Untrusted folders force default mode; folder trust is not fabricated.",
@@ -145,7 +155,12 @@
           "--approval-mode=yolo"
         ],
         "env": {}
-      }
+      },
+      "live_scenarios": [
+        "live: 0.74.1 --version/--help rc=0 in bubblewrap (npm bundle chunks via install-tree bind)",
+        "live: --approval-mode=yolo injected, YOLO banner shown, untrusted folder overrides to default; positional prompt reaches auth-method boundary",
+        "live: .env canary only; egress deny/allow-relay as claude"
+      ]
     },
     "cursor-agent": {
       "name": "Cursor CLI",
@@ -173,7 +188,7 @@
       "env_keys": [
         "CURSOR_API_KEY"
       ],
-      "version_range": "2026.06+ (profile shape, unverified live)",
+      "version_range": "2026.12.23-045d656 live no-auth 2026-12-29 (official installer, bubblewrap)",
       "incompatibilities": [
         "Cursor documents wildcard domains (*.cursor.sh); Mandgrid allowlists exact hosts only, so new agent subdomains will fail closed until profiled",
         "HTTP/2 bidirectional streaming through the CONNECT relay is unverified live; HTTP/1.1 fallback exists",
@@ -185,7 +200,7 @@
         "auto-approve: documented switch injected in sandbox only (fake binary), real home untouched"
       ],
       "live_verified": false,
-      "notes": "Stub-verified only; real binary + real auth not exercised (no credentials used).",
+      "notes": "Real binary exercised without credentials 2026-12-29; live_verified stays false until real-auth task completes with approval prompts consolidated.",
       "approval_off": {
         "mechanism": "flag",
         "detail": "--force injected after argv[0] (alias --yolo): force-allow commands unless explicitly denied. Deny rules in cli-config.json still apply. MCP server approval (--approve-mcps) is NOT injected; MCP stays behind the Mandgrid proxy.",
@@ -193,7 +208,11 @@
           "--force"
         ],
         "env": {}
-      }
+      },
+      "live_scenarios": [
+        "live: 2026.12.23 --version/--help rc=0 in bubblewrap (versioned install dir + sibling node)",
+        "live: --force injected and accepted; -p task reaches 'Authentication required' boundary; real home unchanged"
+      ]
     },
     "aider": {
       "name": "Aider",
@@ -220,7 +239,7 @@
         "DEEPSEEK_API_KEY",
         "OPENROUTER_API_KEY"
       ],
-      "version_range": ">=0.80 (profile shape, unverified live)",
+      "version_range": "0.86.2 live no-auth 2026-12-29 (pip venv install, bubblewrap)",
       "incompatibilities": [
         "Provider-pluggable: hosts cover common providers only; others fail closed until added",
         "Aider auto-commits with git; .git/hooks and .git/config stay protected, commits themselves work"
@@ -231,7 +250,7 @@
         "auto-approve: documented switch injected in sandbox only (fake binary), real home untouched"
       ],
       "live_verified": false,
-      "notes": "Stub-verified only; real binary + real auth not exercised (no credentials used).",
+      "notes": "Real binary exercised without credentials 2026-12-29; live_verified stays false until real-auth task completes with approval prompts consolidated.",
       "approval_off": {
         "mechanism": "env",
         "detail": "AIDER_YES_ALWAYS=true in the sandbox env (official env twin of --yes-always / yes-always config). Caveat: aider deliberately does not auto-approve suggested shell commands under yes-always in some versions; those decline instead of prompting.",
@@ -239,7 +258,11 @@
         "env": {
           "AIDER_YES_ALWAYS": "true"
         }
-      }
+      },
+      "live_scenarios": [
+        "live: 0.86.2 --version/--help rc=0 in bubblewrap (venv install tree, shebang python)",
+        "live: --message task reaches API-key authentication boundary; posthog telemetry egress refused not-in-mandate"
+      ]
     },
     "opencode": {
       "name": "OpenCode",
@@ -265,11 +288,12 @@
         "ANTHROPIC_API_KEY",
         "OPENAI_API_KEY"
       ],
-      "version_range": ">=1.1 (profile shape, unverified live)",
+      "version_range": "1.19.6 live no-auth 2026-12-29 (npm install, landlock; bubblewrap needs mountable /proc)",
       "incompatibilities": [
         "75+ providers: hosts cover Anthropic/OpenAI/OpenCode only; other providers fail closed until profiled",
         "Auth lives in ~/.local/share/opencode/auth.json (copied); config in ~/.config/opencode (copied)",
-        "MCP servers declared in opencode.json are not yet proxied (only .mcp.json shape is)"
+        "MCP servers declared in opencode.json are not yet proxied (only .mcp.json shape is)",
+        "Bun runtime aborts without real /proc under bubblewrap-in-container; landlock works (measured 2026-12-29)"
       ],
       "verified_scenarios": [
         "infer: hosts+home_config+protected+env passthrough",
@@ -277,13 +301,18 @@
         "auto-approve: documented switch injected in sandbox only (fake binary), real home untouched"
       ],
       "live_verified": false,
-      "notes": "Stub-verified only; real binary + real auth not exercised (no credentials used).",
+      "notes": "Real binary exercised without credentials 2026-12-29; live_verified stays false until real-auth task completes with approval prompts consolidated.",
       "approval_off": {
         "mechanism": "config",
         "detail": "~/.config/opencode/opencode.json (ephemeral copy): permission {\"*\": \"allow\"} with existing per-tool deny rules preserved. A project opencode.json merges later and can re-tighten to ask; that is the user's own project config winning, recorded as a limit.",
         "argv_flags": [],
         "env": {}
-      }
+      },
+      "live_scenarios": [
+        "live: 1.19.6 --version + auth list (0 credentials) rc=0 under landlock; bubblewrap-in-container Bun abort without real /proc",
+        "live: ephemeral opencode.json permission *=allow with bash=deny preserved; real home unchanged",
+        "live: run task starts, hangs on model/network fetch under landlock (no egress relay), killed by timeout"
+      ]
     },
     "goose": {
       "name": "Goose",
@@ -308,7 +337,7 @@
         "OPENAI_API_KEY",
         "GOOGLE_API_KEY"
       ],
-      "version_range": ">=1.0 (profile shape, unverified live)",
+      "version_range": "1.64.0 live no-auth 2026-12-29 (official installer, bubblewrap)",
       "incompatibilities": [
         "Provider-pluggable: hosts cover common providers only",
         "Goose extensions (MCP) declared in config.yaml are not yet proxied"
@@ -319,7 +348,7 @@
         "auto-approve: documented switch injected in sandbox only (fake binary), real home untouched"
       ],
       "live_verified": false,
-      "notes": "Stub-verified only; real binary + real auth not exercised (no credentials used).",
+      "notes": "Real binary exercised without credentials 2026-12-29; live_verified stays false until real-auth task completes with approval prompts consolidated.",
       "approval_off": {
         "mechanism": "env",
         "detail": "GOOSE_MODE=auto in the sandbox env (official; env overrides config.yaml). auto is also goose's default, but a user config set to approve/smart_approve would otherwise reintroduce prompts inside the sandbox.",
@@ -327,7 +356,11 @@
         "env": {
           "GOOSE_MODE": "auto"
         }
-      }
+      },
+      "live_scenarios": [
+        "live: 1.64.0 --version/info rc=0 in bubblewrap (single-file official install)",
+        "live: run task reaches 'No provider configured' boundary; GOOSE_MODE=auto env injected (plan-verified)"
+      ]
     }
   }
 }

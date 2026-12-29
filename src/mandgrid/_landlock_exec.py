@@ -67,10 +67,25 @@ def apply_landlock(read_paths, write_paths, listdir_paths=()) -> None:
 
     for p in ("/usr", "/lib", "/lib64", "/bin", "/etc", "/dev"):
         add(p, READ)
+    # Runtime self-inspection files (measured live 2026-12-29:
+    # OpenCode/Bun aborts at startup without them). /proc/self/*
+    # resolves to this same process across the exec, so the grant
+    # covers only the payload's own maps/stat -- never other
+    # processes, never environ/cmdline.
+    for p in ("/proc/self/exe", "/proc/self/maps", "/proc/self/stat",
+              "/proc/self/statm", "/proc/self/cgroup",
+              "/proc/stat", "/proc/sys/vm/mmap_min_addr",
+              "/proc/sys/vm/overcommit_memory",
+              "/sys/devices/system/cpu/online"):
+        add(p, READ)
     for p in read_paths:
         add(p, READ)
     for p in write_paths:
-        os.makedirs(p, exist_ok=True)
+        # Write grants may be individual files (a write root that
+        # contains secret/protected paths is expanded per child);
+        # only create missing directories.
+        if not os.path.exists(p):
+            os.makedirs(p, exist_ok=True)
         add(p, READ | WRITE)
     for p in listdir_paths:
         # Traversal/listing only: no READ_FILE, so secret contents

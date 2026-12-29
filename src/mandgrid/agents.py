@@ -27,12 +27,16 @@ PROFILES = {
         "hosts": ["api.anthropic.com", "platform.claude.com",
                   "console.anthropic.com"],
         "env_keys": ["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"],
-        "version_range": ">=1.0 (profile shape, unverified live)",
+        "version_range": "2.1.358 live no-auth 2026-12-29 (npm install, bubblewrap)",
         "incompatibilities": [
             "OAuth token refresh may need platform.claude.com; "
             "included, but live refresh unverified",
             "macOS Keychain-stored credentials are not copied "
             "(file config only)",
+            "Bubblewrap in a container where /proc cannot be "
+            "mounted: claude -p fails its working-directory check "
+            "(needs real /proc); normal Linux hosts mount /proc "
+            "and reach the login boundary (measured 2026-12-29)",
         ],
         "approval_off": {
             "mechanism": "config",
@@ -101,7 +105,7 @@ PROFILES = {
                   "aiplatform.googleapis.com"],
         "env_keys": ["GEMINI_API_KEY", "GOOGLE_API_KEY",
                      "GOOGLE_CLOUD_PROJECT"],
-        "version_range": ">=0.34 (profile shape, unverified live)",
+        "version_range": "0.74.1 live no-auth 2026-12-29 (npm install, bubblewrap)",
         "incompatibilities": [
             "OAuth/Code Assist path uses cloudcode-pa.googleapis.com "
             "plus oauth2.googleapis.com token refresh; API-key path "
@@ -111,6 +115,9 @@ PROFILES = {
             "allowlisted (telemetry stays off by construction)",
             "MCP servers declared in settings.json are not yet "
             "proxied (only .mcp.json shape is)",
+            "Untrusted folder overrides YOLO to default mode "
+            "(measured live); -p form misdetects piped stdin "
+            "under fake /proc, positional prompt works",
         ],
         "approval_off": {
             "mechanism": "flag",
@@ -135,7 +142,7 @@ PROFILES = {
                   "agent.api5.cursor.sh", "repo42.cursor.sh",
                   "authenticate.cursor.sh", "authenticator.cursor.sh"],
         "env_keys": ["CURSOR_API_KEY"],
-        "version_range": "2026.06+ (profile shape, unverified live)",
+        "version_range": "2026.12.23-045d656 live no-auth 2026-12-29 (official installer, bubblewrap)",
         "incompatibilities": [
             "Cursor documents wildcard domains (*.cursor.sh); "
             "Mandgrid allowlists exact hosts only, so new agent "
@@ -167,7 +174,7 @@ PROFILES = {
         "env_keys": ["ANTHROPIC_API_KEY", "OPENAI_API_KEY",
                      "GEMINI_API_KEY", "DEEPSEEK_API_KEY",
                      "OPENROUTER_API_KEY"],
-        "version_range": ">=0.80 (profile shape, unverified live)",
+        "version_range": "0.86.2 live no-auth 2026-12-29 (pip venv install, bubblewrap)",
         "incompatibilities": [
             "Provider-pluggable: hosts cover common providers only; "
             "others fail closed until added",
@@ -196,7 +203,7 @@ PROFILES = {
         "hosts": ["opencode.ai", "models.dev", "api.anthropic.com",
                   "api.openai.com"],
         "env_keys": ["ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
-        "version_range": ">=1.1 (profile shape, unverified live)",
+        "version_range": "1.19.6 live no-auth 2026-12-29 (npm install, landlock; bubblewrap needs mountable /proc)",
         "incompatibilities": [
             "75+ providers: hosts cover Anthropic/OpenAI/OpenCode "
             "only; other providers fail closed until profiled",
@@ -204,6 +211,9 @@ PROFILES = {
             "(copied); config in ~/.config/opencode (copied)",
             "MCP servers declared in opencode.json are not yet "
             "proxied (only .mcp.json shape is)",
+            "Bun runtime aborts without real /proc under "
+            "bubblewrap-in-container; landlock works "
+            "(measured 2026-12-29)",
         ],
         "approval_off": {
             "mechanism": "config",
@@ -227,7 +237,7 @@ PROFILES = {
                   "generativelanguage.googleapis.com"],
         "env_keys": ["ANTHROPIC_API_KEY", "OPENAI_API_KEY",
                      "GOOGLE_API_KEY"],
-        "version_range": ">=1.0 (profile shape, unverified live)",
+        "version_range": "1.64.0 live no-auth 2026-12-29 (official installer, bubblewrap)",
         "incompatibilities": [
             "Provider-pluggable: hosts cover common providers only",
             "Goose extensions (MCP) declared in config.yaml are "

@@ -9,7 +9,8 @@
 
 Hidden: `isolation` (backend probe), `init` (starter mandate file),
 `tighten`, `hosted-serve` (local hosted prototype), `pr-guard`
-(PR-bot push attenuation / executable-surface scan, JSON).
+(PR-bot push attenuation / executable-surface scan, JSON),
+`approval-guard` (strip policy mutation from an approval answer).
 """
 
 from __future__ import annotations
@@ -543,6 +544,37 @@ def _cmd_pr_guard(args) -> int:
 
 
 
+def _cmd_approval_guard(args) -> int:
+    """Hidden approval guard for SDK/relay pipelines: read one
+    approval-answer JSON object on stdin, write the filtered answer
+    on stdout. A decision may allow/deny one action; it may never
+    rewrite policy (updatedPermissions etc. are stripped and
+    reported on stderr). Unparseable input writes nothing and exits
+    2 -- forwarding nothing grants no approval."""
+    from .approval import append_audit_log, filter_approval_answer
+    raw = sys.stdin.read()
+    try:
+        payload = json.loads(raw)
+        filtered, report = filter_approval_answer(
+            payload, mode="deny" if args.deny_on_mutation else "strip")
+    except (ValueError, TypeError) as e:
+        print(f"[mandgrid] approval-guard: refusing to forward "
+              f"unparseable approval answer: {e}", file=sys.stderr)
+        return 2
+    if args.audit_log:
+        append_audit_log(args.audit_log, report)
+    if report["mutated"]:
+        kinds = ", ".join(sorted({s["kind"]
+                                  for s in report["stripped"]}))
+        print(f"[mandgrid] approval-guard: stripped policy mutation "
+              f"from approval answer ({kinds}); decision="
+              f"{report['decision']}"
+              + (" (downgraded to deny)" if report["downgraded"]
+                 else ""), file=sys.stderr)
+    print(json.dumps(filtered))
+    return 0
+
+
 def main(argv=None) -> int:
     from . import __version__
     parser = argparse.ArgumentParser(
@@ -660,6 +692,15 @@ def main(argv=None) -> int:
     p_scan.add_argument("--path", action="append", default=[],
                         help="changed path to check (repeatable; "
                         "default: walk the checkout)")
+    p_ag = sub.add_parser("approval-guard", help=argparse.SUPPRESS)
+    ag_sub = p_ag.add_subparsers(dest="ag_cmd", required=True)
+    p_filter = ag_sub.add_parser("filter", help=argparse.SUPPRESS)
+    p_filter.add_argument("--deny-on-mutation", action="store_true",
+                          help="downgrade allow to deny when the "
+                               "answer tried to change policy")
+    p_filter.add_argument("--audit-log", default=None,
+                          help="append a JSONL audit record per "
+                               "filtered answer")
     # argparse renders help=SUPPRESS subparsers literally on some
     # Python versions; drop hidden commands from the help listing.
     sub._choices_actions = [a for a in sub._choices_actions
@@ -669,6 +710,8 @@ def main(argv=None) -> int:
 
     if args.cmd == "pr-guard":
         return _cmd_pr_guard(args)
+    if args.cmd == "approval-guard":
+        return _cmd_approval_guard(args)
     if args.cmd == "demo":
         from .demo import run_demo
         from .telemetry import record_event

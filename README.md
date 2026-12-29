@@ -49,7 +49,7 @@ From a source checkout instead:
 
 ```bash
 PYTHONPATH=src python3 demo.py
-PYTHONPATH=src python3 -m unittest discover -s tests   # 446 tests
+PYTHONPATH=src python3 -m unittest discover -s tests   # 472 tests
 ```
 
 ## Status and limits, up front
@@ -177,6 +177,24 @@ runs the local prototype with mock billing so the path is
 exercisable end to end. Telemetry is opt-in, local-only, and off by
 default (`mandgrid telemetry on|off|export`); no network sender
 exists.
+
+## PR bots and approval relays
+
+Two guards for the Dec 2026 incident chains. A PR review bot must
+not inherit the PR's authority: `compile_pr_bot_mandate` runs it over
+the tainted checkout read-only (bot signing key secret-masked,
+workflows/extensions/toolchain config protected), and the host —
+outside the bot — decides the push with `check_push` (branch/path
+allowlists; executable-surface paths always refused). CI form:
+`mandgrid pr-guard check-push|scan`.
+
+An approval is not a policy change: an approval answer carrying
+`updatedPermissions` silently removed a `Read(./.env)` deny rule in a
+reproduced chain. `filter_approval_answer(answer)` (or the pipe
+`mandgrid approval-guard filter`) strips rule add/remove/replace,
+mode changes, directory grants, and tool-input rewrites wherever
+they nest, and reports each attempt. Inside `mandgrid run` this
+cannot happen — the compiled mandate is the only policy.
 
 ## Honest limits
 

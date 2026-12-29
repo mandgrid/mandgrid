@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mandgrid"
-version = "0.2.0"
+version = "0.2.1"
 description = "Mandate-enforced execution substrate for AI agents: capability sandbox (bubblewrap/Landlock/seatbelt), information-flow labels, signed metered receipts"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"

@@ -1,6 +1,6 @@
 # Agent compatibility corpus
 
-Stub-verified for all agents; codex additionally live-exercised without credentials (iteration 27, see live_scenarios). Live auth unverified for every agent. Machine-readable: `agents.json` (schema `mandgrid-compat/1`).
+Stub-verified for all agents; all 7 additionally live-exercised without credentials 2026-12-29 (see live_scenarios). Live auth unverified for every agent. Machine-readable: `agents.json` (schema `mandgrid-compat/1`).
 
 | Agent | Binaries | Home config copied | API hosts | Known incompatibilities |
 |---|---|---|---|---|
@@ -12,6 +12,6 @@ Stub-verified for all agents; codex additionally live-exercised without credenti
 | OpenCode | opencode | .config/opencode, .local/share/opencode | opencode.ai, models.dev, api.anthropic.com, api.openai.com | 3 (see agents.json) |
 | Goose | goose | .config/goose, .local/share/goose | api.anthropic.com, api.openai.com, generativelanguage.googleapis.com | 2 (see agents.json) |
 
-Approvals are consolidated into the mandate confirmation: each profile's `approval_off` names the vendor-documented auto-approve switch Mandgrid injects inside the sandbox only (ephemeral config copy / argv / env; never the real home, never on the plain backend). `--keep-approvals` restores the agent's dialogs. Fake-binary verified for all 7; live prompt behaviour unverified.
+Approvals are consolidated into the mandate confirmation: each profile's `approval_off` names the vendor-documented auto-approve switch Mandgrid injects inside the sandbox only (ephemeral config copy / argv / env; never the real home, never on the plain backend). `--keep-approvals` restores the agent's dialogs. Fake-binary verified for all 7; injection into real ephemeral config verified live for claude/codex/opencode, flag/env acceptance verified live for the rest; live prompt behaviour with real auth unverified.
 
 Adding an agent = one profile in `src/mandgrid/agents.py` + regenerate this corpus; `tests/test_compat.py` fails on drift and runs every profile's stub scenario in the sandbox.

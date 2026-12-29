@@ -31,6 +31,56 @@ from pathlib import Path
 from .isolation import (find_secret_hardlinks, protected_inodes,
                         run_capped, secret_inodes)
 
+import re as _re
+
+_CREDENTIAL_KEY = _re.compile(
+    r"(token|api[_-]?key|secret|password|passwd|credential|"
+    r"auth|private[_-]?key|access[_-]?key|session)", _re.I)
+_CREDENTIAL_STORE = _re.compile(
+    r"(^auth\.json$|credential|oauth|token)", _re.I)
+
+
+def _is_credential_store(path: Path) -> bool:
+    return bool(_CREDENTIAL_STORE.search(path.name))
+
+
+def _credential_values(text: str):
+    """Credential-looking values from an agent config file.
+
+    Agent config (~/.claude.json, settings, config.toml) is mostly
+    non-secret: project paths, model names, permission rules.
+    Registering the whole file as secret variants makes ordinary
+    words/paths into blockers -- measured live 2026-12-29: a real
+    ~/.claude.json project path containing "claude" refused
+    `mandgrid run -- claude` itself. Only values under
+    credential-named keys are registered; dedicated credential
+    stores (auth.json etc.) are still registered whole."""
+    values = []
+    try:
+        data = json.loads(text)
+    except ValueError:
+        data = None
+    if data is not None:
+        stack = [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                for key, val in node.items():
+                    if isinstance(val, str) and len(val) >= 8 and \
+                            _CREDENTIAL_KEY.search(str(key)):
+                        values.append(val)
+                    else:
+                        stack.append(val)
+            elif isinstance(node, list):
+                stack.extend(node)
+        return values
+    for match in _re.finditer(
+            r"(?im)^\s*([A-Za-z0-9_.-]*(?:token|api[_-]?key|secret|"
+            r"password|credential|auth)[A-Za-z0-9_.-]*)\s*[:=]\s*"
+            r"[\"']?([^\s\"'#]{8,})", text):
+        values.append(match.group(2))
+    return values
+
 
 # ---------------------------------------------------------------- errors
 
@@ -750,25 +800,30 @@ class Executor:
         config credentials, so the egress relay can scan plain-HTTP
         requests even for secrets the executor never handed out.
         Values stay in host memory only; receipts redact them."""
-        roots = list(self.caps.secret_paths)
+        for root in self.caps.secret_paths:
+            self._register_secret_tree(Path(root), whole_file=True)
         if self.caps.agent_home is not None:
-            roots += [self.caps.agent_home / c
-                      for c in self.caps.agent_config]
-        for root in roots:
-            root = Path(root)
-            stack = [root]
-            while stack:
-                path = stack.pop()
-                try:
-                    if path.is_dir() and not path.is_symlink():
-                        with os.scandir(path) as it:
-                            stack.extend(Path(e.path) for e in it)
-                    elif path.is_file():
-                        if path.stat().st_size <= (1 << 20):
-                            self._register_secret(
-                                path.read_text(errors="replace"))
-                except OSError:
-                    continue
+            for c in self.caps.agent_config:
+                self._register_secret_tree(
+                    self.caps.agent_home / c, whole_file=False)
+
+    def _register_secret_tree(self, root: Path, *, whole_file: bool):
+        stack = [root]
+        while stack:
+            path = stack.pop()
+            try:
+                if path.is_dir() and not path.is_symlink():
+                    with os.scandir(path) as it:
+                        stack.extend(Path(e.path) for e in it)
+                elif path.is_file() and path.stat().st_size <= (1 << 20):
+                    text = path.read_text(errors="replace")
+                    if whole_file or _is_credential_store(path):
+                        self._register_secret(text)
+                    else:
+                        for value in _credential_values(text):
+                            self._register_secret(value)
+            except OSError:
+                continue
 
     def register_secret_value(self, value: str) -> None:
         """Register one credential value (e.g. an MCP token held

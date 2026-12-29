@@ -13,7 +13,7 @@ path of every agent invocation. `from mandgrid import Mandate` and
 `mandgrid.Mandate` work exactly as before.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["Mandate", "Session", "Result", "run", "Executor",
            "compile_mandate", "LabeledValue", "CapabilityDenied",
            "TaintViolation", "MandateError", "UsageStore",
@@ -47,7 +47,8 @@ __all__ = ["Mandate", "Session", "Result", "run", "Executor",
            "verify_evidence_bundle", "fee_minor",
            "validate_schema", "run_conformance_vectors",
            "compile_pr_bot_mandate", "PushPolicy", "check_push",
-           "scan_pr_surface",
+           "scan_pr_surface", "filter_approval_answer",
+           "classify_permission_update",
            "__version__"]
 
 _LAZY = {
@@ -55,6 +56,8 @@ _LAZY = {
     "PushPolicy": ".prguard",
     "check_push": ".prguard",
     "scan_pr_surface": ".prguard",
+    "filter_approval_answer": ".approval",
+    "classify_permission_update": ".approval",
     "validate_schema": ".conformance",
     "run_conformance_vectors": ".conformance",
     "available_backends": ".isolation",

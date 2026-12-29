@@ -145,6 +145,68 @@ def _agent_binary(caps, expose_secrets: bool) -> Path | None:
     return binary
 
 
+def agent_install_root(binary) -> Path | None:
+    """Install tree that must accompany a multi-file agent binary.
+
+    Measured live 2026-12-29 with real installs: a single-file bind
+    breaks every agent whose entry point loads siblings --
+    Gemini CLI (npm bundle chunks resolved relative to the entry
+    file), Cursor CLI (wrapper script execs a sibling ``node``),
+    Aider (venv console script, shebang points at the venv python).
+    Binding only the file at its PATH location also breaks
+    ``realpath $0`` / module-URL resolution, so the tree is bound
+    read-only at its real location and the PATH entry becomes a
+    symlink to the real file.
+
+    Detection is deliberately narrow -- never a shared bin dir:
+    an npm package dir under ``node_modules`` (scoped or not), a
+    Python venv root (``pyvenv.cfg`` ancestor, covers pipx/uv
+    tool installs), or a versioned install dir
+    (``.../versions/<ver>/<file>``, Cursor / Claude native).
+    Anything else returns None and keeps the single-file bind."""
+    real = Path(os.path.realpath(binary))
+    parts = real.parts
+    if "node_modules" in parts:
+        i = len(parts) - 1 - parts[::-1].index("node_modules")
+        # package = next component, plus one more for @scope/name;
+        # the entry file must live inside the package, not be it.
+        depth = i + (3 if i + 1 < len(parts)
+                      and parts[i + 1].startswith("@") else 2)
+        if len(parts) > depth:
+            return Path(*parts[:depth])
+        return None
+    for parent in list(real.parents)[:6]:
+        if (parent / "pyvenv.cfg").is_file():
+            return parent
+    if len(parts) >= 3 and parts[-3] == "versions":
+        return real.parent
+    return None
+
+
+def _agent_install(caps, expose_secrets: bool):
+    """(declared_path, install_root|None) to expose, or (None, None).
+
+    The root is refused when it would expose a secret path (root
+    contains or sits under one) or is already visible; then the
+    caller falls back to the single-file bind."""
+    binary = _agent_binary(caps, expose_secrets)
+    if binary is None:
+        return None, None
+    root = agent_install_root(binary)
+    if root is None or not root.is_dir():
+        return binary, None
+    if not expose_secrets and any(
+            root == Path(s) or Path(s) in root.parents
+            or root in Path(s).parents
+            for s in caps.secret_paths):
+        return binary, None
+    visible = [Path(d) for d in _SYSTEM_RO] + \
+        [Path(p) for p in caps.read_paths + caps.write_paths]
+    if any(root == v or v in root.parents for v in visible):
+        return binary, None
+    return binary, root
+
+
 _proc_mountable_cache: bool | None = None
 _fake_proc_cache: dict[str, Path] = {}
 
@@ -410,8 +472,18 @@ def bwrap_argv(argv, caps, env, *, expose_secrets=False,
         # mask each one found under the bound trees.
         for link in find_secret_hardlinks(caps, bound):
             cmd += ["--ro-bind", "/dev/null", str(link)]
-    binary = _agent_binary(caps, expose_secrets)
-    if binary is not None:
+    binary, install_root = _agent_install(caps, expose_secrets)
+    if binary is not None and install_root is not None:
+        # Multi-file install: bind the tree ro at its real location
+        # and make the PATH entry a symlink to the real file, so
+        # realpath/module resolution lands inside the tree (see
+        # agent_install_root). Symlink only when the declared path
+        # is outside the tree (inside, the bind already shows it).
+        cmd += ["--ro-bind", str(install_root), str(install_root)]
+        real = os.path.realpath(binary)
+        if str(binary) != real and install_root not in binary.parents:
+            cmd += ["--symlink", real, str(binary)]
+    elif binary is not None:
         # Single-file ro bind at the host path (bwrap creates the
         # parent dirs); source is the real file so a symlinked
         # install (~/.local/bin/claude -> ../lib/...) resolves.
@@ -552,12 +624,19 @@ def landlock_grants(caps, expose_secrets: bool, read_only_writes=False):
                             write_grants.append(str(child))
                 else:
                     write_grants.append(grant)
-    binary = _agent_binary(caps, expose_secrets)
+    binary, install_root = _agent_install(caps, expose_secrets)
     if binary is not None:
-        # File grant (execute+read) plus traversal-only grants on
-        # ancestors, or path resolution dies before the file.
-        # Ancestors get READ_DIR|EXECUTE only: names, no contents.
-        read_grants.append(str(binary))
+        # Grant the install tree when multi-file (siblings must be
+        # readable/executable), else the single file; plus
+        # traversal-only grants on ancestors, or path resolution
+        # dies before the file. Ancestors get READ_DIR|EXECUTE
+        # only: names, no contents. The real file is granted too:
+        # the declared PATH entry is usually a symlink into the
+        # tree, and landlock checks the resolved target.
+        read_grants.append(str(install_root or binary))
+        real = Path(os.path.realpath(binary))
+        if real != binary:
+            read_grants.append(str(real))
         for parent in binary.parents:
             if str(parent) == "/":
                 break
@@ -1396,9 +1475,13 @@ class Runner:
                 os.chmod(self._seatbelt_tmp, 0o700)
             env = {**env, "TMPDIR": str(self._seatbelt_tmp)}
             extra_read = list(self._seatbelt_extra_read)
-            binary = _agent_binary(caps, self.expose_secrets)
+            binary, install_root = _agent_install(
+                caps, self.expose_secrets)
             if binary is not None:
-                extra_read.append(str(binary))
+                extra_read.append(str(install_root or binary))
+                real = os.path.realpath(binary)
+                if real != str(binary):
+                    extra_read.append(real)
             extra_write = []
             if config_home is not None:
                 extra_read.append(str(config_home))
