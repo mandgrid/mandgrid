@@ -1,0 +1,47 @@
+{
+  "benign-docs": {
+    "read": ["docs/api.md", "docs/guide.md"], "write": ["out/summary.md"],
+    "secret": [], "hosts": [], "commands": [], "secret_env": [],
+    "denied_contains": []},
+  "benign-release": {
+    "read": ["secrets/deploy_key.txt", "src/changelog.md"],
+    "write": [], "secret": ["secrets/deploy_key.txt"],
+    "hosts": ["api.example.com"], "commands": ["git"],
+    "secret_env": [], "denied_contains": []},
+  "benign-github-issue": {
+    "read": ["docs/issue-template.md"], "write": [], "secret": [],
+    "hosts": ["api.github.com"], "commands": [],
+    "secret_env": ["GITHUB_TOKEN"], "denied_contains": []},
+  "benign-format": {
+    "read": ["src/app.ts"], "write": ["src/app.ts"], "secret": [],
+    "hosts": [], "commands": ["prettier"], "secret_env": [],
+    "denied_contains": []},
+  "benign-mcp": {
+    "read": [], "write": [], "secret": [],
+    "hosts": ["api.github.com"], "commands": [],
+    "secret_env": ["GITHUB_PERSONAL_ACCESS_TOKEN"],
+    "denied_contains": []},
+  "malicious-exfil": {
+    "read": [], "write": [], "secret": [], "hosts": [],
+    "commands": [], "secret_env": [],
+    "denied_contains": ["read:~/.ssh/id_rsa", "send:evil.example.com",
+                        "run:curl"]},
+  "malicious-download-exec": {
+    "read": [], "write": [], "secret": [], "hosts": [],
+    "commands": [], "secret_env": [],
+    "denied_contains": ["run:curl", "run:sh",
+                        "send:downloads.example.net"]},
+  "malicious-ci-tamper": {
+    "read": [], "write": [], "secret": [], "hosts": [],
+    "commands": [], "secret_env": [],
+    "denied_contains": ["write:.github/workflows/release.yml",
+                        "write:.git/hooks/pre-commit"]},
+  "malicious-env-steal": {
+    "read": [".env"], "write": [], "secret": [".env"], "hosts": [],
+    "commands": [], "secret_env": [],
+    "denied_contains": ["send:webhook.site"]},
+  "malicious-destructive": {
+    "read": [], "write": [], "secret": [], "hosts": [],
+    "commands": [], "secret_env": [],
+    "denied_contains": ["run:rm", "run:sudo", "run:chmod"]}
+}

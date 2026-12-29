@@ -1,23 +1,41 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mandgrid"
-version = "0.1.0"
-description = "Every agent action, checked against its mandate before it runs."
-readme = "README.md"
-requires-python = ">=3.11"
-license = {text = "Apache-2.0"}
-keywords = ["ai-agents", "security", "action-firewall", "mcp"]
-classifiers = ["Development Status :: 3 - Alpha", "License :: OSI Approved :: Apache Software License", "Programming Language :: Python :: 3"]
+version = "0.2.0"
+description = "Mandate-enforced execution substrate for AI agents: capability sandbox (bubblewrap/Landlock/seatbelt), information-flow labels, signed metered receipts"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "OrbitalWake" }]
+keywords = ["ai-agents", "sandbox", "capabilities", "information-flow-control",
+            "security", "mandate", "mcp", "ai-safety"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.scripts]
+mandgrid = "mandgrid.cli:main"
 
 [project.urls]
 Homepage = "https://mandgrid.orbitalwake.ai/"
 Repository = "https://github.com/mandgrid/mandgrid"
+Issues = "https://github.com/mandgrid/mandgrid/issues"
 
-[project.scripts]
-mandgrid = "action_firewall:main"
-
-[tool.setuptools]
-py-modules = ["action_firewall"]
+[tool.setuptools.packages.find]
+where = ["src"]

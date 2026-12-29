@@ -1,8 +1,6 @@
 __pycache__/
-*.py[cod]
-.venv/
+*.pyc
 dist/
+build/
 *.egg-info/
-.env
-receipt*.json
-manifest*.json
+.venv/

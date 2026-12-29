@@ -1,0 +1,19 @@
+# sdist contents: the package plus everything a reviewer or a
+# from-source installer needs. The wheel stays lean (src/mandgrid
+# only); install.sh ships in the sdist and is also hosted standalone
+# at https://mandgrid.orbitalwake.ai/install on release day.
+include LICENSE README.md pyproject.toml install.sh demo.py
+graft compat
+graft profiles
+graft docs
+graft examples
+graft tools
+graft tests
+global-exclude *.pyc
+global-exclude __pycache__
+prune build
+prune dist
+prune .mandgrid
+
+prune src/mandgrid.egg-info
+global-exclude *.egg-info

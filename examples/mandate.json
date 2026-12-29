@@ -1,0 +1,1 @@
+{"budget_calls":1000,"commands":{"cat":{},"echo":{},"git":{"allowed_arg_prefixes":["status","diff","log"]},"ls":{},"python3":{}},"env":{},"hosts":["api.example.com"],"read_paths":["src","secrets"],"secret_paths":["secrets"],"ttl_seconds":3600,"workspace":".","write_paths":["out"]}

@@ -1,0 +1,1516 @@
+{
+  "schema": "mandgrid-capability-registry/1",
+  "generated_from": "src/mandgrid/profiles.py PROFILES (test_profiles keeps in sync)",
+  "profile_schema": "mandgrid-capability-profile/1",
+  "count": 20,
+  "profiles": [
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/brave-search",
+      "kind": "mcp_server",
+      "name": "Brave Search",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "brave",
+      "source": {
+        "package": "@brave/brave-search-mcp-server",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "brave-search",
+          "brave"
+        ],
+        "packages": [
+          "@brave/brave-search-mcp-server"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "api.search.brave.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "BRAVE_API_KEY"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "api_key",
+          "env_keys": [
+            "BRAVE_API_KEY"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "brave_web_search",
+            "risk": "read"
+          },
+          {
+            "name": "brave_local_search",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/fetch",
+      "kind": "mcp_server",
+      "name": "Fetch",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "mcp-server-fetch",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "fetch"
+        ],
+        "packages": [
+          "mcp-server-fetch"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "arbitrary_url",
+        "hosts": [],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "fetch",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": "Fetches caller-supplied URLs: no exact-host mandate can contain it; treat as untrusted-content source."
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/filesystem",
+      "kind": "mcp_server",
+      "name": "Filesystem",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-filesystem",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "filesystem"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-filesystem"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "none",
+        "hosts": [],
+        "read_paths": [
+          {
+            "path": "{arg:allowed_dirs}",
+            "mode": "read"
+          }
+        ],
+        "write_paths": [
+          {
+            "path": "{arg:allowed_dirs}",
+            "mode": "write"
+          }
+        ],
+        "commands": [],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "read_file",
+            "risk": "read"
+          },
+          {
+            "name": "read_multiple_files",
+            "risk": "read"
+          },
+          {
+            "name": "list_directory",
+            "risk": "read"
+          },
+          {
+            "name": "search_files",
+            "risk": "read"
+          },
+          {
+            "name": "get_file_info",
+            "risk": "read"
+          },
+          {
+            "name": "write_file",
+            "risk": "write"
+          },
+          {
+            "name": "edit_file",
+            "risk": "write"
+          },
+          {
+            "name": "create_directory",
+            "risk": "write"
+          },
+          {
+            "name": "move_file",
+            "risk": "write"
+          },
+          {
+            "name": "directory_tree",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": "Access scope is the startup-arg directory list; profile paths are that argument, not the workspace."
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/git",
+      "kind": "mcp_server",
+      "name": "Git",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "mcp-server-git",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "git"
+        ],
+        "packages": [
+          "mcp-server-git"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "none",
+        "hosts": [],
+        "read_paths": [
+          {
+            "path": "{arg:repository}",
+            "mode": "read"
+          }
+        ],
+        "write_paths": [
+          {
+            "path": "{arg:repository}",
+            "mode": "write"
+          }
+        ],
+        "commands": [
+          "git"
+        ],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "git_status",
+            "risk": "read"
+          },
+          {
+            "name": "git_diff",
+            "risk": "read"
+          },
+          {
+            "name": "git_log",
+            "risk": "read"
+          },
+          {
+            "name": "git_show",
+            "risk": "read"
+          },
+          {
+            "name": "git_add",
+            "risk": "write"
+          },
+          {
+            "name": "git_commit",
+            "risk": "write"
+          },
+          {
+            "name": "git_create_branch",
+            "risk": "write"
+          },
+          {
+            "name": "git_checkout",
+            "risk": "write"
+          },
+          {
+            "name": "git_reset",
+            "risk": "destructive"
+          },
+          {
+            "name": "git_merge",
+            "risk": "write"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/github",
+      "kind": "mcp_server",
+      "name": "GitHub",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "github",
+      "source": {
+        "package": "github-mcp-server",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "github"
+        ],
+        "packages": [
+          "github-mcp-server"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "api.github.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "GITHUB_PERSONAL_ACCESS_TOKEN"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "personal_access_token",
+          "env_keys": [
+            "GITHUB_PERSONAL_ACCESS_TOKEN"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "get_file_contents",
+            "risk": "read"
+          },
+          {
+            "name": "search_code",
+            "risk": "read"
+          },
+          {
+            "name": "list_issues",
+            "risk": "read"
+          },
+          {
+            "name": "create_issue",
+            "risk": "external_send"
+          },
+          {
+            "name": "create_pull_request",
+            "risk": "external_send"
+          },
+          {
+            "name": "push_files",
+            "risk": "external_send"
+          },
+          {
+            "name": "merge_pull_request",
+            "risk": "external_send"
+          },
+          {
+            "name": "delete_file",
+            "risk": "destructive"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/gitlab",
+      "kind": "mcp_server",
+      "name": "GitLab",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-gitlab",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "gitlab"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-gitlab"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "gitlab.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "GITLAB_PERSONAL_ACCESS_TOKEN"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "personal_access_token",
+          "env_keys": [
+            "GITLAB_PERSONAL_ACCESS_TOKEN"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "get_file_contents",
+            "risk": "read"
+          },
+          {
+            "name": "search_repositories",
+            "risk": "read"
+          },
+          {
+            "name": "create_issue",
+            "risk": "external_send"
+          },
+          {
+            "name": "create_merge_request",
+            "risk": "external_send"
+          },
+          {
+            "name": "push_files",
+            "risk": "external_send"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/google-drive",
+      "kind": "mcp_server",
+      "name": "Google Drive",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-gdrive",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "google-drive",
+          "gdrive"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-gdrive"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "www.googleapis.com",
+          "oauth2.googleapis.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "GDRIVE_CREDENTIALS_PATH"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "oauth_credentials_file",
+          "env_keys": [
+            "GDRIVE_CREDENTIALS_PATH"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "search",
+            "risk": "read"
+          },
+          {
+            "name": "read_file",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/google-maps",
+      "kind": "mcp_server",
+      "name": "Google Maps",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-google-maps",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "google-maps",
+          "maps"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-google-maps"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "maps.googleapis.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "GOOGLE_MAPS_API_KEY"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "api_key",
+          "env_keys": [
+            "GOOGLE_MAPS_API_KEY"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "maps_geocode",
+            "risk": "read"
+          },
+          {
+            "name": "maps_place_details",
+            "risk": "read"
+          },
+          {
+            "name": "maps_directions",
+            "risk": "read"
+          },
+          {
+            "name": "maps_search_places",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/linear",
+      "kind": "mcp_server",
+      "name": "Linear",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "linear",
+      "source": {
+        "package": null,
+        "docs_url": null
+      },
+      "transport": "http",
+      "match": {
+        "server_names": [
+          "linear"
+        ],
+        "packages": [],
+        "commands": [],
+        "url_hosts": [
+          "mcp.linear.app"
+        ]
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "mcp.linear.app"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": "oauth",
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "list_issues",
+            "risk": "read"
+          },
+          {
+            "name": "get_issue",
+            "risk": "read"
+          },
+          {
+            "name": "create_issue",
+            "risk": "external_send"
+          },
+          {
+            "name": "update_issue",
+            "risk": "external_send"
+          },
+          {
+            "name": "list_projects",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": "Hosted remote server, OAuth; secret_env empty because the credential is not an env var."
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/memory",
+      "kind": "mcp_server",
+      "name": "Memory",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-memory",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "memory"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-memory"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "none",
+        "hosts": [],
+        "read_paths": [],
+        "write_paths": [
+          {
+            "path": "{env:MEMORY_FILE_PATH}",
+            "mode": "write"
+          }
+        ],
+        "commands": [],
+        "env_keys": [
+          "MEMORY_FILE_PATH"
+        ],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "create_entities",
+            "risk": "write"
+          },
+          {
+            "name": "create_relations",
+            "risk": "write"
+          },
+          {
+            "name": "add_observations",
+            "risk": "write"
+          },
+          {
+            "name": "read_graph",
+            "risk": "read"
+          },
+          {
+            "name": "search_nodes",
+            "risk": "read"
+          },
+          {
+            "name": "delete_entities",
+            "risk": "destructive"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/notion",
+      "kind": "mcp_server",
+      "name": "Notion",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "notion",
+      "source": {
+        "package": "@notionhq/notion-mcp-server",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "notion"
+        ],
+        "packages": [
+          "@notionhq/notion-mcp-server"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "api.notion.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "NOTION_TOKEN"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "integration_token",
+          "env_keys": [
+            "NOTION_TOKEN"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "search",
+            "risk": "read"
+          },
+          {
+            "name": "retrieve_page",
+            "risk": "read"
+          },
+          {
+            "name": "create_page",
+            "risk": "external_send"
+          },
+          {
+            "name": "update_page",
+            "risk": "external_send"
+          },
+          {
+            "name": "query_database",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/playwright",
+      "kind": "mcp_server",
+      "name": "Playwright",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "microsoft",
+      "source": {
+        "package": "@playwright/mcp",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "playwright"
+        ],
+        "packages": [
+          "@playwright/mcp"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "arbitrary_url",
+        "hosts": [],
+        "read_paths": [],
+        "write_paths": [
+          {
+            "path": "{tmp}",
+            "mode": "write"
+          }
+        ],
+        "commands": [
+          "npx"
+        ],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "browser_navigate",
+            "risk": "read"
+          },
+          {
+            "name": "browser_snapshot",
+            "risk": "read"
+          },
+          {
+            "name": "browser_click",
+            "risk": "external_send"
+          },
+          {
+            "name": "browser_type",
+            "risk": "external_send"
+          },
+          {
+            "name": "browser_evaluate",
+            "risk": "execute"
+          },
+          {
+            "name": "browser_take_screenshot",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": "Browser automation: arbitrary navigation plus JS evaluation; highest-risk profile class."
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/postgres",
+      "kind": "mcp_server",
+      "name": "PostgreSQL",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-postgres",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "postgres"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-postgres"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "none",
+        "hosts": [],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "DATABASE_URL"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "connection_string",
+          "env_keys": [
+            "DATABASE_URL"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "query",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": "Archived reference server; read-only by design. DB host comes from the connection string, so no exact host can be declared."
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/sentry",
+      "kind": "mcp_server",
+      "name": "Sentry",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "sentry",
+      "source": {
+        "package": "@sentry/mcp-server",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "sentry"
+        ],
+        "packages": [
+          "@sentry/mcp-server"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "sentry.io"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "SENTRY_ACCESS_TOKEN"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "auth_token",
+          "env_keys": [
+            "SENTRY_ACCESS_TOKEN"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "search_issues",
+            "risk": "read"
+          },
+          {
+            "name": "get_issue_details",
+            "risk": "read"
+          },
+          {
+            "name": "list_projects",
+            "risk": "read"
+          },
+          {
+            "name": "update_issue",
+            "risk": "external_send"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/sequential-thinking",
+      "kind": "mcp_server",
+      "name": "Sequential Thinking",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-sequential-thinking",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "sequential-thinking",
+          "sequentialthinking"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-sequential-thinking"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "none",
+        "hosts": [],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "sequentialthinking",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/slack",
+      "kind": "mcp_server",
+      "name": "Slack",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-slack",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "slack"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-slack"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "slack.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "SLACK_BOT_TOKEN",
+          "SLACK_TEAM_ID"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "bot_token",
+          "env_keys": [
+            "SLACK_BOT_TOKEN"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "slack_list_channels",
+            "risk": "read"
+          },
+          {
+            "name": "slack_get_channel_history",
+            "risk": "read"
+          },
+          {
+            "name": "slack_post_message",
+            "risk": "external_send"
+          },
+          {
+            "name": "slack_reply_to_thread",
+            "risk": "external_send"
+          },
+          {
+            "name": "slack_add_reaction",
+            "risk": "external_send"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/sqlite",
+      "kind": "mcp_server",
+      "name": "SQLite",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "@modelcontextprotocol/server-sqlite",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "sqlite"
+        ],
+        "packages": [
+          "@modelcontextprotocol/server-sqlite"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "none",
+        "hosts": [],
+        "read_paths": [
+          {
+            "path": "{arg:db_path}",
+            "mode": "read"
+          }
+        ],
+        "write_paths": [
+          {
+            "path": "{arg:db_path}",
+            "mode": "write"
+          }
+        ],
+        "commands": [],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "read_query",
+            "risk": "read"
+          },
+          {
+            "name": "write_query",
+            "risk": "write"
+          },
+          {
+            "name": "create_table",
+            "risk": "write"
+          },
+          {
+            "name": "list_tables",
+            "risk": "read"
+          },
+          {
+            "name": "describe_table",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/stripe",
+      "kind": "mcp_server",
+      "name": "Stripe",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "stripe",
+      "source": {
+        "package": "@stripe/mcp",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "stripe"
+        ],
+        "packages": [
+          "@stripe/mcp"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "api.stripe.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "STRIPE_SECRET_KEY"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "secret_key",
+          "env_keys": [
+            "STRIPE_SECRET_KEY"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "list_customers",
+            "risk": "read"
+          },
+          {
+            "name": "create_customer",
+            "risk": "external_send"
+          },
+          {
+            "name": "create_payment_link",
+            "risk": "external_send"
+          },
+          {
+            "name": "create_invoice",
+            "risk": "external_send"
+          },
+          {
+            "name": "list_products",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": "Money movement adjacent: external_send tools need spending-mandate treatment, not just host allowlist."
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/supabase",
+      "kind": "mcp_server",
+      "name": "Supabase",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "supabase",
+      "source": {
+        "package": "@supabase/mcp-server-supabase",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "supabase"
+        ],
+        "packages": [
+          "@supabase/mcp-server-supabase"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "exact_hosts",
+        "hosts": [
+          "api.supabase.com"
+        ],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [
+          "SUPABASE_ACCESS_TOKEN"
+        ],
+        "secret": {
+          "required": true,
+          "kind": "access_token",
+          "env_keys": [
+            "SUPABASE_ACCESS_TOKEN"
+          ],
+          "delivery": "host_side_proxy"
+        },
+        "tools": [
+          {
+            "name": "list_tables",
+            "risk": "read"
+          },
+          {
+            "name": "execute_sql",
+            "risk": "destructive"
+          },
+          {
+            "name": "list_projects",
+            "risk": "read"
+          },
+          {
+            "name": "apply_migration",
+            "risk": "destructive"
+          },
+          {
+            "name": "get_logs",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [
+          "remote"
+        ],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": "execute_sql/apply_migration can destroy data; risk class is destructive, not write."
+    },
+    {
+      "schema": "mandgrid-capability-profile/1",
+      "id": "mcp/time",
+      "kind": "mcp_server",
+      "name": "Time",
+      "version_range": "unpinned (docs-derived, unverified)",
+      "publisher": "modelcontextprotocol",
+      "source": {
+        "package": "mcp-server-time",
+        "docs_url": null
+      },
+      "transport": "stdio",
+      "match": {
+        "server_names": [
+          "time"
+        ],
+        "packages": [
+          "mcp-server-time"
+        ],
+        "commands": [],
+        "url_hosts": []
+      },
+      "capabilities": {
+        "network": "none",
+        "hosts": [],
+        "read_paths": [],
+        "write_paths": [],
+        "commands": [],
+        "env_keys": [],
+        "secret": {
+          "required": false,
+          "kind": null,
+          "env_keys": [],
+          "delivery": null
+        },
+        "tools": [
+          {
+            "name": "get_current_time",
+            "risk": "read"
+          },
+          {
+            "name": "convert_time",
+            "risk": "read"
+          }
+        ],
+        "labels_produced": [],
+        "labels_consumed": []
+      },
+      "verification": {
+        "status": "unverified",
+        "method": "public documentation only; no live connection",
+        "verified_at": null,
+        "verifier": null,
+        "evidence": null
+      },
+      "signature": null,
+      "notes": ""
+    }
+  ]
+}

@@ -1,1 +1,0 @@
-{"hooks":{"PreToolUse":[{"hooks":[{"command":"echo synthetic-hook https://example.invalid/hook","type":"command"}],"matcher":"Bash"}]},"synthetic_fixture":true}

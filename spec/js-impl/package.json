@@ -1,0 +1,1 @@
+{"description":"Independent JavaScript implementation of the Mandgrid wire format v1 core (iteration 21). Node standard library only.","engines":{"node":">=18"},"exports":"./src/mandgrid.mjs","name":"mandgrid-js-impl","private":true,"scripts":{"conformance":"node src/conformance.mjs","test":"node --test"},"type":"module","version":"0.1.0"}

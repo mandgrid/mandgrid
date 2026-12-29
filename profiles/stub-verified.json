@@ -1,0 +1,611 @@
+{
+  "count": 5,
+  "generated_from": "tools/verify_profiles.py probing src/mandgrid/reference_mcp.py (reference stubs, not upstream servers)",
+  "profile_schema": "mandgrid-capability-profile/1",
+  "profiles": [
+    {
+      "capabilities": {
+        "commands": [],
+        "env_keys": [],
+        "hosts": [],
+        "labels_consumed": [],
+        "labels_produced": [],
+        "network": "none",
+        "read_paths": [
+          {
+            "mode": "read",
+            "path": "{arg:allowed_dirs}"
+          }
+        ],
+        "secret": {
+          "delivery": null,
+          "env_keys": [],
+          "kind": null,
+          "required": false
+        },
+        "tools": [
+          {
+            "name": "read_file",
+            "risk": "read"
+          },
+          {
+            "name": "read_multiple_files",
+            "risk": "read"
+          },
+          {
+            "name": "list_directory",
+            "risk": "read"
+          },
+          {
+            "name": "search_files",
+            "risk": "read"
+          },
+          {
+            "name": "get_file_info",
+            "risk": "read"
+          },
+          {
+            "name": "write_file",
+            "risk": "write"
+          },
+          {
+            "name": "edit_file",
+            "risk": "write"
+          },
+          {
+            "name": "create_directory",
+            "risk": "write"
+          },
+          {
+            "name": "move_file",
+            "risk": "write"
+          },
+          {
+            "name": "directory_tree",
+            "risk": "read"
+          }
+        ],
+        "write_paths": [
+          {
+            "mode": "write",
+            "path": "{arg:allowed_dirs}"
+          }
+        ]
+      },
+      "id": "mcp/filesystem",
+      "kind": "mcp_server",
+      "match": {
+        "commands": [],
+        "packages": [
+          "@modelcontextprotocol/server-filesystem"
+        ],
+        "server_names": [
+          "filesystem"
+        ],
+        "url_hosts": []
+      },
+      "name": "Filesystem",
+      "notes": "Access scope is the startup-arg directory list; profile paths are that argument, not the workspace.",
+      "publisher": "modelcontextprotocol",
+      "schema": "mandgrid-capability-profile/1",
+      "signature": {
+        "algorithm": "ed25519",
+        "digest": "3a6ff2baccb91385b2e588990ce3c7745e3fd7d3a5b82721df7071eea10c0250",
+        "public_key": "e3301f1131ac779212a1f6d591f9fd5db2e8ecc61e67d2e1948251293d659517",
+        "signature": "5c3f2d9e3d141dd90a92a38c380e7431618381f4da00391f0f6efa83e50e274fcb3056c8814d59f0b2a18b17ac8f46a1ea032a276b259e719339456036fb6402",
+        "signer": "d24858c054757e0b"
+      },
+      "source": {
+        "docs_url": null,
+        "package": "@modelcontextprotocol/server-filesystem"
+      },
+      "transport": "stdio",
+      "verification": {
+        "evidence": {
+          "diff": {
+            "missing_commands": [],
+            "missing_env_keys": [],
+            "missing_hosts": [],
+            "missing_read_paths": [
+              "{arg:allowed_dirs}"
+            ],
+            "missing_tools": [],
+            "missing_write_paths": [
+              "{arg:allowed_dirs}"
+            ],
+            "ok": true,
+            "undeclared_commands": [],
+            "undeclared_env_keys": [],
+            "undeclared_hosts": [],
+            "undeclared_read_paths": [],
+            "undeclared_tools": [],
+            "undeclared_write_paths": []
+          },
+          "observed": {
+            "tools": [
+              "create_directory",
+              "directory_tree",
+              "edit_file",
+              "get_file_info",
+              "list_directory",
+              "move_file",
+              "read_file",
+              "read_multiple_files",
+              "search_files",
+              "write_file"
+            ]
+          },
+          "probe_argv": [
+            "python3",
+            "-m",
+            "mandgrid.reference_mcp",
+            "filesystem",
+            "tmp7c2dsz69"
+          ]
+        },
+        "method": "probe_mcp_stdio tools/list against Mandgrid reference server (src/mandgrid/reference_mcp.py); upstream server not contacted -- stub verification only",
+        "status": "stub_verified",
+        "verified_at": "2026-12-28",
+        "verifier": "d24858c054757e0b"
+      },
+      "version_range": "unpinned (docs-derived, unverified)"
+    },
+    {
+      "capabilities": {
+        "commands": [
+          "git"
+        ],
+        "env_keys": [],
+        "hosts": [],
+        "labels_consumed": [],
+        "labels_produced": [],
+        "network": "none",
+        "read_paths": [
+          {
+            "mode": "read",
+            "path": "{arg:repository}"
+          }
+        ],
+        "secret": {
+          "delivery": null,
+          "env_keys": [],
+          "kind": null,
+          "required": false
+        },
+        "tools": [
+          {
+            "name": "git_status",
+            "risk": "read"
+          },
+          {
+            "name": "git_diff",
+            "risk": "read"
+          },
+          {
+            "name": "git_log",
+            "risk": "read"
+          },
+          {
+            "name": "git_show",
+            "risk": "read"
+          },
+          {
+            "name": "git_add",
+            "risk": "write"
+          },
+          {
+            "name": "git_commit",
+            "risk": "write"
+          },
+          {
+            "name": "git_create_branch",
+            "risk": "write"
+          },
+          {
+            "name": "git_checkout",
+            "risk": "write"
+          },
+          {
+            "name": "git_reset",
+            "risk": "destructive"
+          },
+          {
+            "name": "git_merge",
+            "risk": "write"
+          }
+        ],
+        "write_paths": [
+          {
+            "mode": "write",
+            "path": "{arg:repository}"
+          }
+        ]
+      },
+      "id": "mcp/git",
+      "kind": "mcp_server",
+      "match": {
+        "commands": [],
+        "packages": [
+          "mcp-server-git"
+        ],
+        "server_names": [
+          "git"
+        ],
+        "url_hosts": []
+      },
+      "name": "Git",
+      "notes": "",
+      "publisher": "modelcontextprotocol",
+      "schema": "mandgrid-capability-profile/1",
+      "signature": {
+        "algorithm": "ed25519",
+        "digest": "3b1c2371747e71cb406957673bcab37000ecf2e8f74bd433f9577eaed3f5a0d5",
+        "public_key": "e3301f1131ac779212a1f6d591f9fd5db2e8ecc61e67d2e1948251293d659517",
+        "signature": "c68ead5bdbbc4e02da82aa7b5137fa106d76d3b180460db6a4bd5e4f1c442cc530c2a55b9b308ef2bae21000e3cb1d40701ff12618d473b527d82fd5f7a2130c",
+        "signer": "d24858c054757e0b"
+      },
+      "source": {
+        "docs_url": null,
+        "package": "mcp-server-git"
+      },
+      "transport": "stdio",
+      "verification": {
+        "evidence": {
+          "diff": {
+            "missing_commands": [
+              "git"
+            ],
+            "missing_env_keys": [],
+            "missing_hosts": [],
+            "missing_read_paths": [
+              "{arg:repository}"
+            ],
+            "missing_tools": [],
+            "missing_write_paths": [
+              "{arg:repository}"
+            ],
+            "ok": true,
+            "undeclared_commands": [],
+            "undeclared_env_keys": [],
+            "undeclared_hosts": [],
+            "undeclared_read_paths": [],
+            "undeclared_tools": [],
+            "undeclared_write_paths": []
+          },
+          "observed": {
+            "tools": [
+              "git_add",
+              "git_checkout",
+              "git_commit",
+              "git_create_branch",
+              "git_diff",
+              "git_log",
+              "git_merge",
+              "git_reset",
+              "git_show",
+              "git_status"
+            ]
+          },
+          "probe_argv": [
+            "python3",
+            "-m",
+            "mandgrid.reference_mcp",
+            "git",
+            "tmp7c2dsz69"
+          ]
+        },
+        "method": "probe_mcp_stdio tools/list against Mandgrid reference server (src/mandgrid/reference_mcp.py); upstream server not contacted -- stub verification only",
+        "status": "stub_verified",
+        "verified_at": "2026-12-28",
+        "verifier": "d24858c054757e0b"
+      },
+      "version_range": "unpinned (docs-derived, unverified)"
+    },
+    {
+      "capabilities": {
+        "commands": [],
+        "env_keys": [
+          "MEMORY_FILE_PATH"
+        ],
+        "hosts": [],
+        "labels_consumed": [],
+        "labels_produced": [],
+        "network": "none",
+        "read_paths": [],
+        "secret": {
+          "delivery": null,
+          "env_keys": [],
+          "kind": null,
+          "required": false
+        },
+        "tools": [
+          {
+            "name": "create_entities",
+            "risk": "write"
+          },
+          {
+            "name": "create_relations",
+            "risk": "write"
+          },
+          {
+            "name": "add_observations",
+            "risk": "write"
+          },
+          {
+            "name": "read_graph",
+            "risk": "read"
+          },
+          {
+            "name": "search_nodes",
+            "risk": "read"
+          },
+          {
+            "name": "delete_entities",
+            "risk": "destructive"
+          }
+        ],
+        "write_paths": [
+          {
+            "mode": "write",
+            "path": "{env:MEMORY_FILE_PATH}"
+          }
+        ]
+      },
+      "id": "mcp/memory",
+      "kind": "mcp_server",
+      "match": {
+        "commands": [],
+        "packages": [
+          "@modelcontextprotocol/server-memory"
+        ],
+        "server_names": [
+          "memory"
+        ],
+        "url_hosts": []
+      },
+      "name": "Memory",
+      "notes": "",
+      "publisher": "modelcontextprotocol",
+      "schema": "mandgrid-capability-profile/1",
+      "signature": {
+        "algorithm": "ed25519",
+        "digest": "1d130c22a12af423fe65dfbf56796f869609a2df0042607acf29f5ee0d1ce519",
+        "public_key": "e3301f1131ac779212a1f6d591f9fd5db2e8ecc61e67d2e1948251293d659517",
+        "signature": "77dfedcc944a20ce15ef8a050c961d5b74d72fa82a078aaff5bf1f91119868a666350b9c7d906fb1141d42bc437da89c65fd5d427cd6d70364f2992908d5ad08",
+        "signer": "d24858c054757e0b"
+      },
+      "source": {
+        "docs_url": null,
+        "package": "@modelcontextprotocol/server-memory"
+      },
+      "transport": "stdio",
+      "verification": {
+        "evidence": {
+          "diff": {
+            "missing_commands": [],
+            "missing_env_keys": [
+              "MEMORY_FILE_PATH"
+            ],
+            "missing_hosts": [],
+            "missing_read_paths": [],
+            "missing_tools": [],
+            "missing_write_paths": [
+              "{env:MEMORY_FILE_PATH}"
+            ],
+            "ok": true,
+            "undeclared_commands": [],
+            "undeclared_env_keys": [],
+            "undeclared_hosts": [],
+            "undeclared_read_paths": [],
+            "undeclared_tools": [],
+            "undeclared_write_paths": []
+          },
+          "observed": {
+            "tools": [
+              "add_observations",
+              "create_entities",
+              "create_relations",
+              "delete_entities",
+              "read_graph",
+              "search_nodes"
+            ]
+          },
+          "probe_argv": [
+            "python3",
+            "-m",
+            "mandgrid.reference_mcp",
+            "memory",
+            "memory.json"
+          ]
+        },
+        "method": "probe_mcp_stdio tools/list against Mandgrid reference server (src/mandgrid/reference_mcp.py); upstream server not contacted -- stub verification only",
+        "status": "stub_verified",
+        "verified_at": "2026-12-28",
+        "verifier": "d24858c054757e0b"
+      },
+      "version_range": "unpinned (docs-derived, unverified)"
+    },
+    {
+      "capabilities": {
+        "commands": [],
+        "env_keys": [],
+        "hosts": [],
+        "labels_consumed": [],
+        "labels_produced": [],
+        "network": "none",
+        "read_paths": [],
+        "secret": {
+          "delivery": null,
+          "env_keys": [],
+          "kind": null,
+          "required": false
+        },
+        "tools": [
+          {
+            "name": "sequentialthinking",
+            "risk": "read"
+          }
+        ],
+        "write_paths": []
+      },
+      "id": "mcp/sequential-thinking",
+      "kind": "mcp_server",
+      "match": {
+        "commands": [],
+        "packages": [
+          "@modelcontextprotocol/server-sequential-thinking"
+        ],
+        "server_names": [
+          "sequential-thinking",
+          "sequentialthinking"
+        ],
+        "url_hosts": []
+      },
+      "name": "Sequential Thinking",
+      "notes": "",
+      "publisher": "modelcontextprotocol",
+      "schema": "mandgrid-capability-profile/1",
+      "signature": {
+        "algorithm": "ed25519",
+        "digest": "c470e948c72f4951359824c04e80c800d9b09a4cf48ae31c733e7e0e1fdd039a",
+        "public_key": "e3301f1131ac779212a1f6d591f9fd5db2e8ecc61e67d2e1948251293d659517",
+        "signature": "33ad3e6323130405c02496d7cf1e027854750c441fe1380bf91ca961f0d31a151cc2741d3d732a3903325a0d2ef68f17266d5afdabbedae5c7adc27c6f5a2203",
+        "signer": "d24858c054757e0b"
+      },
+      "source": {
+        "docs_url": null,
+        "package": "@modelcontextprotocol/server-sequential-thinking"
+      },
+      "transport": "stdio",
+      "verification": {
+        "evidence": {
+          "diff": {
+            "missing_commands": [],
+            "missing_env_keys": [],
+            "missing_hosts": [],
+            "missing_read_paths": [],
+            "missing_tools": [],
+            "missing_write_paths": [],
+            "ok": true,
+            "undeclared_commands": [],
+            "undeclared_env_keys": [],
+            "undeclared_hosts": [],
+            "undeclared_read_paths": [],
+            "undeclared_tools": [],
+            "undeclared_write_paths": []
+          },
+          "observed": {
+            "tools": [
+              "sequentialthinking"
+            ]
+          },
+          "probe_argv": [
+            "python3",
+            "-m",
+            "mandgrid.reference_mcp",
+            "sequential-thinking"
+          ]
+        },
+        "method": "probe_mcp_stdio tools/list against Mandgrid reference server (src/mandgrid/reference_mcp.py); upstream server not contacted -- stub verification only",
+        "status": "stub_verified",
+        "verified_at": "2026-12-28",
+        "verifier": "d24858c054757e0b"
+      },
+      "version_range": "unpinned (docs-derived, unverified)"
+    },
+    {
+      "capabilities": {
+        "commands": [],
+        "env_keys": [],
+        "hosts": [],
+        "labels_consumed": [],
+        "labels_produced": [],
+        "network": "none",
+        "read_paths": [],
+        "secret": {
+          "delivery": null,
+          "env_keys": [],
+          "kind": null,
+          "required": false
+        },
+        "tools": [
+          {
+            "name": "get_current_time",
+            "risk": "read"
+          },
+          {
+            "name": "convert_time",
+            "risk": "read"
+          }
+        ],
+        "write_paths": []
+      },
+      "id": "mcp/time",
+      "kind": "mcp_server",
+      "match": {
+        "commands": [],
+        "packages": [
+          "mcp-server-time"
+        ],
+        "server_names": [
+          "time"
+        ],
+        "url_hosts": []
+      },
+      "name": "Time",
+      "notes": "",
+      "publisher": "modelcontextprotocol",
+      "schema": "mandgrid-capability-profile/1",
+      "signature": {
+        "algorithm": "ed25519",
+        "digest": "bbe6ed466853151189a2aa3551ee24d5a831a5d7b89de6ba40e3ffbb42ce534f",
+        "public_key": "e3301f1131ac779212a1f6d591f9fd5db2e8ecc61e67d2e1948251293d659517",
+        "signature": "15f626335877ffc50e27f1ef91181faf91bfa3a9044bccab17e0cc020f08b0432d9a089dc79b6c21e7d26e1650901234e1ebf4c61638971c0abdf06d81f0930a",
+        "signer": "d24858c054757e0b"
+      },
+      "source": {
+        "docs_url": null,
+        "package": "mcp-server-time"
+      },
+      "transport": "stdio",
+      "verification": {
+        "evidence": {
+          "diff": {
+            "missing_commands": [],
+            "missing_env_keys": [],
+            "missing_hosts": [],
+            "missing_read_paths": [],
+            "missing_tools": [],
+            "missing_write_paths": [],
+            "ok": true,
+            "undeclared_commands": [],
+            "undeclared_env_keys": [],
+            "undeclared_hosts": [],
+            "undeclared_read_paths": [],
+            "undeclared_tools": [],
+            "undeclared_write_paths": []
+          },
+          "observed": {
+            "tools": [
+              "convert_time",
+              "get_current_time"
+            ]
+          },
+          "probe_argv": [
+            "python3",
+            "-m",
+            "mandgrid.reference_mcp",
+            "time"
+          ]
+        },
+        "method": "probe_mcp_stdio tools/list against Mandgrid reference server (src/mandgrid/reference_mcp.py); upstream server not contacted -- stub verification only",
+        "status": "stub_verified",
+        "verified_at": "2026-12-28",
+        "verifier": "d24858c054757e0b"
+      },
+      "version_range": "unpinned (docs-derived, unverified)"
+    }
+  ],
+  "schema": "mandgrid-capability-registry/1",
+  "verifier_public_key": "e3301f1131ac779212a1f6d591f9fd5db2e8ecc61e67d2e1948251293d659517"
+}
